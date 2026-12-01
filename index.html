@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>해리 오피스</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="해리 오피스">
+<meta name="theme-color" content="#FFFCFC">
+<meta name="description" content="해리 오피스 — 잠금된 개인 대시보드.">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=19">
+<link rel="apple-touch-icon" sizes="512x512" href="assets/apple-touch-icon-512.png?v=19">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=19">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=19">
+<link rel="manifest" href="site.webmanifest?v=19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta property="og:title" content="해리 오피스">
+<meta property="og:description" content="해리 오피스 — 잠금된 개인 대시보드">
+<meta property="og:image" content="./assets/icon-1024.png?v=19">
+<meta property="og:type" content="website">
+<style>
+/* ============================================================
+   달달 비서실 · 디자인 토큰
+   (아이보리 화이트 바탕 · 블러쉬 핑크 · 민트 · 라벤더 · 피치)
+   ============================================================ */
+:root{
+  --bg:#FFFCFC;
+  --bg-2:#FFF7F9;
+  --paper:#FFFFFF;
+  --cream:#FFFDFB;
+  --ink:#2E2530;
+  --ink-2:#584D5C;
+  --body:#6C6273;
+  --mute:#9C91A4;
+  --faint:#BBAEC1;
+  --line:#F2E4EA;
+  --line-2:#FBEFF3;
+  --chip:#FDF3F6;
+
+  --rose:#E4688F;
+  --rose-deep:#C14E72;
+  --rose-soft:#FFF0F5;
+  --rose-line:#F9D9E5;
+  --blush:#F7B4C8;
+
+  --mint:#4FC7A6;
+  --mint-ink:#2A9B7E;
+  --mint-deep:#1E7E66;
+  --mint-soft:#EEFAF5;
+  --mint-line:#D5F1E7;
+
+  --amber:#EFA06F;
+  --amber-soft:#FFF4EC;
+  --amber-line:#F9DFCE;
+  --peach-deep:#B96A3C;
+
+  --slate:#8E82A8;
+  --slate-soft:#F5F2FD;
+  --slate-line:#EAE2F9;
+  --lav-deep:#6E5F9C;
+
+  --charcoal:#3D3038;
+
+  --r-xl:26px;
+  --r-lg:22px;
+  --r-md:18px;
+  --r-sm:14px;
+  --sh-card:0 1px 2px rgba(120,80,100,.04), 0 18px 34px -26px rgba(160,110,135,.42);
+  --sh-soft:0 1px 2px rgba(120,80,100,.05);
+  --ease:cubic-bezier(.22,.86,.3,1);
+  --tabbar-h:64px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Pretendard Variable","Pretendard","NanumSquareRound",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(68% 36% at 102% -8%, rgba(244,164,190,.30) 0%, rgba(244,164,190,0) 64%),
+    radial-gradient(58% 32% at -6% 4%, rgba(196,178,232,.24) 0%, rgba(196,178,232,0) 62%),
+    radial-gradient(70% 30% at 50% 104%, rgba(168,226,206,.18) 0%, rgba(168,226,206,0) 66%),
+    linear-gradient(180deg,#FFFDFD 0%,#FFFBFC 44%,#FFFCFC 100%);
+}
+.app{
+  position:relative;z-index:1;max-width:460px;margin:0 auto;
+  padding:0 18px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom));
+}
+
+/* ============================================================
+   헤더
+   ============================================================ */
+.hd{padding:calc(env(safe-area-inset-top) + 16px) 2px 0}
+.hd-row{display:flex;align-items:center;gap:11px}
+.badge{
+  width:48px;height:48px;flex:0 0 48px;border-radius:16px;position:relative;
+  background:#FFEFF4;
+  border:1.5px solid #fff;
+  box-shadow:0 10px 20px -12px rgba(196,78,114,.55), 0 0 0 1px rgba(249,217,229,.9);
+  overflow:hidden;
+}
+.badge img{display:block;width:100%;height:100%;object-fit:cover}
+.badge::after{
+  content:"";position:absolute;right:5px;bottom:5px;width:9px;height:9px;border-radius:50%;
+  background:var(--mint);box-shadow:0 0 0 2px #fff, 0 0 8px rgba(79,199,166,.7);
+}
+.hd-txt{flex:1;min-width:0}
+.hd-kicker{
+  display:block;font-size:11px;font-weight:800;letter-spacing:.16em;
+  color:#C58AA0;margin:0 0 5px;text-transform:uppercase;
+}
+.hd-title{
+  font-family:"Jua","Pretendard Variable",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  font-size:21.5px;font-weight:400;letter-spacing:-.02em;margin:0;line-height:1.22;color:var(--ink);
+}
+.hd-title .pink{color:var(--rose)}
+.hd-title .coral{color:#EA8A6C}
+.hd-title .hl{
+  background:linear-gradient(180deg,rgba(255,255,255,0) 62%,#FFDCE8 62%,#FFDCE8 94%,rgba(255,255,255,0) 94%);
+  padding:0 1px;border-radius:3px;
+}
+.hd-sub{font-size:13.5px;color:var(--mute);margin:5px 0 0;font-weight:700;letter-spacing:-.01em}
+.pill-live{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 11px;border-radius:999px;
+  background:#FFF6F9;border:1px solid var(--rose-line);color:var(--rose-deep);
+  box-shadow:0 8px 16px -14px rgba(193,78,114,.8);
+  font-size:11px;font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums;
+}
+.pill-live i{width:6px;height:6px;border-radius:50%;background:var(--mint);position:relative}
+.pill-live i::after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(79,199,166,.65);
+  animation:pulse 2.6s var(--ease) infinite;
+}
+@keyframes pulse{0%{transform:scale(.55);opacity:.95}70%{transform:scale(1.7);opacity:0}100%{opacity:0}}
+
+/* ============================================================
+   뷰 전환
+   ============================================================ */
+.view{display:none}
+.view.is-on{display:block}
+.view.is-on > *{animation:viewIn .5s var(--ease) both}
+.view.is-on > *:nth-child(2){animation-delay:.05s}
+.view.is-on > *:nth-child(3){animation-delay:.1s}
+.view.is-on > *:nth-child(4){animation-delay:.15s}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   카드 공통
+   ============================================================ */
+.card{
+  background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-xl);
+  box-shadow:var(--sh-card);padding:18px;margin:12px 0;position:relative;overflow:hidden;
+}
+.card-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:13px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.eyebrow::before{content:"";width:14px;height:1.5px;border-radius:2px;background:var(--blush)}
+.eyebrow.bare::before{display:none}
+.hint{font-size:13px;color:var(--faint);font-weight:600;letter-spacing:-.01em}
+
+/* ============================================================
+   오피스 히어로 배너 + 말풍선
+   ============================================================ */
+.card.hero{margin-top:8px;padding:0;border-radius:24px;border-color:#F8E6EC}
+.hero-wrap{
+  position:relative;overflow:hidden;border-radius:inherit;
+  background:#F6EEF2;
+  aspect-ratio:16/9;
+}
+.hero-wrap > img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 50%;
+}
+
+.say{
+  position:absolute;left:10px;top:10px;z-index:4;max-width:calc(100% - 20px);
+  display:flex;align-items:center;gap:6px;
+  padding:8px 12px 8px 8px;border-radius:15px;
+  background:rgba(255,253,254,.97);
+  border:1px solid #F6DEE7;
+  box-shadow:0 12px 26px -16px rgba(150,100,125,.55), 0 1px 2px rgba(120,80,100,.05);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  animation:sayIn .7s var(--ease) .25s both;
+}
+.say::after{
+  content:"";position:absolute;left:20px;bottom:-5px;width:9px;height:9px;
+  background:#FFFDFE;border-right:1px solid #F6DEE7;border-bottom:1px solid #F6DEE7;
+  transform:rotate(45deg);
+}
+.say .av{
+  flex:0 0 24px;width:24px;height:24px;border-radius:8px;object-fit:cover;
+  border:1px solid #fff;box-shadow:0 2px 6px -2px rgba(196,78,114,.5);
+}
+.say .tx{font-size:14px;line-height:1.42;font-weight:700;color:var(--ink);letter-spacing:-.025em}
+.say .tx b{color:var(--rose-deep);font-weight:800}
+.say .nm{font-size:11px;font-weight:800;color:var(--rose);margin-right:3px;letter-spacing:-.02em}
+@keyframes sayIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   4칸 숫자 요약 바
+   ============================================================ */
+.statbar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:9px;padding:12px 2px;
+  background:var(--paper);border:1px solid var(--line-2);border-radius:20px;
+  box-shadow:var(--sh-card);
+}
+.sb{text-align:center;padding:0 2px;border-left:1px solid #F7EAF0;min-width:0}
+.sb:first-child{border-left:0}
+.sb b{
+  display:block;font-size:23px;font-weight:800;letter-spacing:-.05em;line-height:1.1;
+  color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.sb b small{font-size:12px;font-weight:800;margin-left:1px;color:var(--mute);letter-spacing:-.02em}
+.sb span{display:block;font-size:11.5px;font-weight:700;color:var(--mute);margin-top:6px;letter-spacing:-.03em;white-space:nowrap}
+.sb.mint b{color:var(--mint-ink)}
+.sb.amber b{color:var(--peach-deep)}
+.sb.rose b{color:var(--rose-deep)}
+.sb.slate b{color:var(--lav-deep)}
+
+/* ============================================================
+   2×2 파트 카드
+   ============================================================ */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.pc{
+  position:relative;display:flex;flex-direction:column;aspect-ratio:1/1;
+  padding:12px 12px 11px;border-radius:20px;
+  background:var(--paper);border:1px solid var(--accent-line,#F6E7EC);
+  box-shadow:var(--sh-card);
+  font:inherit;text-align:left;cursor:pointer;overflow:hidden;
+  -webkit-user-select:none;user-select:none;
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+.pc[data-part="exam"]{--accent:#E4688F;--accent-soft:#FFF1F6;--accent-line:#F9DCE7;--accent-deep:#C14E72}
+.pc[data-part="blog"]{--accent:#4FC7A6;--accent-soft:#EFFBF6;--accent-line:#D6F1E8;--accent-deep:#1E7E66}
+.pc[data-part="design"]{--accent:#A695D8;--accent-soft:#F6F3FD;--accent-line:#E7DEFA;--accent-deep:#6E5F9C}
+.pc[data-part="life"]{--accent:#EFA06F;--accent-soft:#FFF5EE;--accent-line:#F9E0D1;--accent-deep:#B96A3C}
+.pc:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.pc::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 85% at 100% 0%, var(--tint,rgba(200,180,205,.08)) 0%, rgba(255,255,255,0) 64%);
+}
+.pc:active{transform:scale(.975);box-shadow:0 1px 2px rgba(120,80,100,.05), 0 8px 18px -16px rgba(160,110,135,.5)}
+.pc-hd{display:flex;align-items:center;gap:5px;position:relative;min-width:0}
+.pc-hd .em{
+  font-size:13px;line-height:1;flex:0 0 auto;width:24px;height:24px;border-radius:8px;
+  display:grid;place-items:center;
+  background:var(--accent-soft,#F8F2F5);border:1px solid var(--accent-line,#F2E4EA);
+}
+.pc-hd .pc-name{
+  font-size:14.5px;font-weight:800;letter-spacing:-.05em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.pc-hd .st{
+  margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:800;
+  padding:3px 6px;border-radius:999px;letter-spacing:-.03em;white-space:nowrap;
+}
+.st.mint{background:var(--mint-soft);color:var(--mint-deep);border:1px solid var(--mint-line)}
+.st.amber{background:var(--amber-soft);color:var(--peach-deep);border:1px solid var(--amber-line)}
+.st.rose{background:var(--rose-soft);color:var(--rose-deep);border:1px solid var(--rose-line)}
+.st.slate{background:var(--slate-soft);color:var(--lav-deep);border:1px solid var(--slate-line)}
+.st.ink{background:#FBF6F8;color:#5B4F59;border:1px solid #F0E4EA}
+
+.pc-bd{flex:1;min-height:0;margin-top:8px;display:flex;flex-direction:column;gap:5px;position:relative}
+.pc-l{
+  display:flex;gap:5px;align-items:flex-start;margin:0;
+  font-size:13.5px;line-height:1.45;color:#6E6379;font-weight:600;letter-spacing:-.025em;
+}
+.pc-l i{flex:0 0 4.5px;width:4.5px;height:4.5px;border-radius:50%;background:#E3CED8;margin-top:7px}
+.pc-l b{color:var(--ink);font-weight:800}
+.pc-l.mint i{background:var(--mint)}
+.pc-l.amber i{background:var(--amber)}
+.pc-l.rose i{background:var(--rose)}
+.pc-l.ink i{background:#B7A7B4}
+
+.pc-go{
+  position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:5px;
+  height:36px;border-radius:12px;
+  background:var(--accent-soft,#FFF1F6);color:var(--accent-deep,#C14E72);
+  border:1px solid var(--accent-line,#F9DCE7);
+  font-size:13px;font-weight:800;letter-spacing:-.03em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.pc-go em{font-style:normal;font-size:12px;line-height:1;opacity:.5;margin-top:-1px}
+
+.homefoot{
+  margin:16px 4px 2px;text-align:center;font-size:12px;line-height:1.75;
+  color:#CDBEC6;font-weight:600;letter-spacing:-.01em;
+}
+.homefoot b{color:#A896A2;font-weight:800}
+
+/* ============================================================
+   일정 · 할 일 뷰
+   ============================================================ */
+.vhead{padding:18px 2px 0}
+.vhead h2{margin:7px 0 0;font-size:22.5px;font-weight:800;letter-spacing:-.05em;color:var(--ink);line-height:1.3}
+.vhead p{margin:6px 0 0;font-size:13.5px;color:var(--mute);font-weight:600;letter-spacing:-.01em}
+.grp{display:flex;align-items:center;gap:8px;margin:18px 4px 0}
+.grp:first-child{margin-top:14px}
+.grp .eyebrow{font-size:11.5px;letter-spacing:.12em;color:#B39FA9}
+.grp .hint{margin-left:auto}
+
+.prog{display:flex;align-items:center;gap:9px;margin:14px 4px 0}
+.prog b{font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.prog .track{flex:1;margin:0;height:6px;background:#F8E9EF}
+.prog span{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:-.02em}
+
+.todo{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.td{
+  display:flex;gap:9px;align-items:flex-start;width:100%;
+  padding:12px 12px 12px 11px;border-radius:18px;
+  background:var(--paper);border:1px solid var(--line-2);box-shadow:var(--sh-soft);
+  font:inherit;text-align:left;cursor:pointer;
+  transition:opacity .25s var(--ease), background .25s var(--ease), transform .2s var(--ease);
+}
+.td:active{transform:scale(.988)}
+.td .box{
+  flex:0 0 21px;width:21px;height:21px;margin-top:1px;border-radius:7px;
+  border:1.5px solid #F0D9E3;background:#FFFBFD;color:transparent;
+  display:grid;place-items:center;font-size:11px;font-weight:900;line-height:1;
+  transition:background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.td .bd{flex:1;min-width:0}
+.td .tt{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.4}
+.td .mt{display:block;font-size:14.5px;color:#7A6F80;margin-top:4px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
+.td .tag{flex:0 0 auto;margin-top:1px}
+.td.on{background:#FFFBFD;opacity:.62}
+.td.on .box{background:var(--mint);border-color:var(--mint);color:#fff}
+.td.on .tt{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#E6D5DE}
+.td.on .mt{color:var(--faint)}
+
+.todo-note{
+  font-size:14px;color:#7A6F80;line-height:1.7;font-weight:500;
+  background:#FFF9FB;border:1px dashed #F4E0E9;border-radius:16px;padding:12px 14px;margin:14px 0 0;
+}
+.todo-note b{color:var(--ink);font-weight:800}
+
+/* ============================================================
+   리스트 · 타임라인 · 통계 (상세 시트)
+   ============================================================ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats.cols-3{grid-template-columns:repeat(3,1fr)}
+.stat{
+  border-radius:16px;padding:13px 6px 12px;text-align:center;
+  background:#FDF8FA;border:1px solid var(--line-2);
+}
+.stat .v{font-size:23px;font-weight:800;letter-spacing:-.05em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .v.num-lg{font-size:20px;letter-spacing:-.06em}
+.stat .v small{font-size:12px;font-weight:800;margin-left:1px;color:var(--mute)}
+.stat .k{font-size:12.5px;color:var(--mute);margin-top:6px;font-weight:700;letter-spacing:-.02em}
+.stat.mint{background:var(--mint-soft);border-color:var(--mint-line)}
+.stat.mint .v{color:var(--mint-deep)}
+.stat.ink{background:#FBF6F8;border-color:#F1E5EB}
+.stat.ink .v{color:var(--ink)}
+.stat.amber{background:var(--amber-soft);border-color:var(--amber-line)}
+.stat.amber .v{color:var(--peach-deep)}
+.stat.rose{background:var(--rose-soft);border-color:var(--rose-line)}
+.stat.rose .v{color:var(--rose-deep)}
+.stat.slate{background:var(--slate-soft);border-color:var(--slate-line)}
+.stat.slate .v{color:var(--lav-deep)}
+
+.list{display:flex;flex-direction:column;gap:9px}
+.item{
+  display:flex;gap:11px;align-items:flex-start;
+  padding:12px;border-radius:var(--r-md);background:#FFFDFE;border:1px solid var(--line-2);
+  transition:transform .25s var(--ease), background .25s var(--ease);
+}
+.item .ic{
+  flex:0 0 34px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  font-size:15px;background:#FBF4F7;border:1px solid #F6E8EE;
+}
+.item.mint .ic{background:var(--mint-soft);border-color:var(--mint-line)}
+.item.amber .ic{background:var(--amber-soft);border-color:var(--amber-line)}
+.item.rose .ic{background:var(--rose-soft);border-color:var(--rose-line)}
+.item.ink .ic{background:#FBF6F8;border-color:#F0E4EA}
+.item.slate .ic{background:var(--slate-soft);border-color:var(--slate-line)}
+.item .bd{flex:1;min-width:0}
+.item .tt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.item .tt h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.38}
+.item .meta{font-size:14.5px;color:#7A6F80;margin:4px 0 0;line-height:1.5;font-weight:600}
+.item .sub{font-size:13.5px;color:var(--faint);margin:3px 0 0;line-height:1.5}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 0 auto}
+.tag{
+  font-size:11.5px;font-weight:800;padding:3px 6px;border-radius:999px;letter-spacing:-.015em;
+  background:var(--chip);color:#8A7C88;white-space:nowrap;
+}
+.tag.mint{background:var(--mint-soft);color:var(--mint-deep)}
+.tag.ink{background:#FBF2F6;color:#8C4C68}
+.tag.amber{background:var(--amber-soft);color:var(--peach-deep)}
+.tag.rose{background:var(--rose-soft);color:var(--rose-deep)}
+.tag.slate{background:var(--slate-soft);color:var(--lav-deep)}
+
+.tl{display:flex;flex-direction:column}
+.tl-row{display:flex;gap:12px;padding:11px 0;border-top:1px solid #FBF0F4}
+.tl-row:first-child{border-top:0;padding-top:3px}
+.tl-date{
+  flex:0 0 54px;text-align:center;border-radius:13px;padding:7px 0;
+  background:#FDF8FA;border:1px solid var(--line-2);align-self:flex-start;
+}
+.tl-date b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.tl-date span{display:block;font-size:11.5px;font-weight:800;color:var(--faint);margin-top:2px}
+.tl-row.mint .tl-date{background:var(--mint-soft);border-color:var(--mint-line)}
+.tl-row.mint .tl-date b{color:var(--mint-deep)}
+.tl-row.amber .tl-date{background:var(--amber-soft);border-color:var(--amber-line)}
+.tl-row.amber .tl-date b{color:var(--peach-deep)}
+.tl-row.rose .tl-date{background:var(--rose-soft);border-color:var(--rose-line)}
+.tl-row.rose .tl-date b{color:var(--rose-deep)}
+.tl-row.ink .tl-date{background:#FBF6F8;border-color:#F0E4EA}
+.tl-bd{flex:1;min-width:0;padding-top:1px}
+.tl-bd h4{margin:0;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.42}
+.tl-bd h4 .tm{color:var(--faint);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.tl-bd p{margin:4px 0 0;font-size:14.5px;color:#7A6F80;font-weight:600;line-height:1.5}
+.tl-bd .tag{margin-top:6px;display:inline-block}
+.tl-row.is-today{background:linear-gradient(90deg,rgba(255,240,245,.75),rgba(255,255,255,0));border-radius:14px;padding-left:8px;padding-right:8px;margin:0 -8px}
+.tl-row:first-child.is-today{padding-top:8px;padding-bottom:11px}
+
+.callout{
+  border-radius:var(--r-xl);padding:18px 17px 16px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#EFFBF6 0%,#FFFFFF 64%);
+  border:1px solid var(--mint-line);
+}
+.callout.amber{background:linear-gradient(150deg,#FFF7EF 0%,#FFFFFF 64%);border-color:var(--amber-line)}
+.callout.rose{background:linear-gradient(150deg,#FFF3F7 0%,#FFFFFF 64%);border-color:var(--rose-line)}
+.callout .co-hd{display:flex;align-items:center;gap:9px}
+.callout .co-em{font-size:20px;line-height:1}
+.callout h3{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.36;flex:1}
+.callout .dday{
+  flex:0 0 auto;background:#FFF0F5;color:var(--rose-deep);font-size:11.5px;font-weight:800;
+  padding:4px 9px;border-radius:999px;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  border:1px solid var(--rose-line);
+}
+.callout p{margin:10px 0 0;font-size:14.5px;line-height:1.66;color:#75697C;font-weight:500}
+.callout .chips{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);
+  font-size:13.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;
+  white-space:nowrap;
+}
+
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bar-hd b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.bar-hd span{font-size:12.5px;font-weight:800;color:var(--faint);font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:999px;background:#F7E9EF;margin-top:7px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:999px;width:0;transition:width 1.1s var(--ease)}
+.fill.mint{background:linear-gradient(90deg,#8FE0C7,#2A9B7E)}
+.fill.ink{background:linear-gradient(90deg,#8B7480,#3D3038)}
+.fill.amber{background:linear-gradient(90deg,#FBC7A4,#EFA06F)}
+.fill.rose{background:linear-gradient(90deg,#F9B7CB,#E4688F)}
+.fill.slate{background:linear-gradient(90deg,#CFC4EE,#8E82A8)}
+.bar-cap{font-size:12.5px;color:var(--faint);margin-top:6px;font-weight:600;line-height:1.5}
+
+.split{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:10px;background:#F8EDF2}
+.split i{display:block;height:100%}
+.legend{display:flex;gap:12px;margin-top:9px;flex-wrap:wrap}
+.legend span{font-size:12.5px;color:#7A6F80;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.legend i{width:7px;height:7px;border-radius:3px;display:inline-block}
+
+.note{
+  font-size:14px;color:#7A6F80;line-height:1.7;font-weight:500;
+  background:#FFF9FB;border:1px dashed #F4E0E9;border-radius:16px;padding:12px 14px;margin:10px 0 0;
+}
+.note b{color:var(--ink);font-weight:800}
+
+.summary{
+  border-radius:var(--r-xl);padding:20px 18px 18px;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(228,104,143,.30) 0%, rgba(228,104,143,0) 56%),
+    linear-gradient(160deg,#4A3742 0%,#3A2C34 60%,#2E2530 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 20px 40px -28px rgba(60,40,50,.9);
+  color:#fff;position:relative;overflow:hidden;
+}
+.summary .eyebrow{color:rgba(255,255,255,.55)}
+.summary .eyebrow::before{background:rgba(247,180,200,.85)}
+.summary h3{margin:9px 0 0;font-size:17px;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1.4}
+.summary .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:15px}
+.summary .cell{text-align:left;padding:0 0 0 9px;border-left:1px solid rgba(255,255,255,.12)}
+.summary .cell:first-child{border-left:0;padding-left:0}
+.summary .cell b{display:block;font-size:23px;font-weight:800;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.summary .cell span{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);margin-top:6px;letter-spacing:-.01em}
+.summary .foot{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.1);
+  font-size:12px;color:rgba(255,255,255,.5);font-weight:600;display:flex;align-items:center;gap:6px}
+.summary .foot i{width:5px;height:5px;border-radius:50%;background:var(--blush)}
+
+/* ============================================================
+   상세 시트
+   ============================================================ */
+.scrim{
+  position:fixed;inset:0;z-index:50;background:rgba(58,40,50,.34);
+  opacity:0;pointer-events:none;transition:opacity .32s var(--ease);
+}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:460px;margin:0 auto;
+  max-height:86vh;max-height:86dvh;
+  display:flex;flex-direction:column;
+  background:var(--bg);border-radius:26px 26px 0 0;
+  box-shadow:0 -24px 60px -30px rgba(80,50,65,.5);
+  transform:translateY(103%);transition:transform .4s var(--ease);
+  will-change:transform;
+}
+.sheet.on{transform:none}
+.sheet-grab{flex:0 0 auto;width:38px;height:4px;border-radius:99px;background:#F2DAE3;margin:9px auto 0}
+.sheet-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:11px 18px 12px;touch-action:none}
+.sheet-hd .sh-em{
+  width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;
+  font-size:19px;background:#FFF4F8;border:1px solid var(--rose-line);box-shadow:var(--sh-soft);
+}
+.sheet-hd .sh-tx{flex:1;min-width:0}
+.sheet-hd h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.sheet-hd p{margin:3px 0 0;font-size:13.5px;color:var(--mute);font-weight:600;letter-spacing:-.01em}
+.sheet-x{
+  flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:0;background:#FBEDF2;
+  color:#8C7280;font-size:13px;font-weight:900;cursor:pointer;display:grid;place-items:center;
+}
+.sheet-bd{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:0 16px calc(26px + env(safe-area-inset-bottom));
+}
+.sheet-bd .card:first-child{margin-top:0}
+.sheet-bd .rise{animation-duration:.45s}
+
+/* ============================================================
+   하단 고정 탭바
+   ============================================================ */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:flex;gap:4px;max-width:460px;margin:0 auto;
+  padding:7px 12px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(255,253,254,.92);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  border-top:1px solid rgba(250,232,239,.95);
+  box-shadow:0 -14px 32px -26px rgba(160,110,135,.55);
+}
+.tb{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:5px 4px 4px;border:0;border-radius:13px;background:transparent;
+  font:inherit;color:#A691A0;cursor:pointer;
+  transition:background .25s var(--ease), color .25s var(--ease), transform .2s var(--ease);
+}
+.tb .tb-em{font-size:18px;line-height:1;opacity:.65;filter:saturate(.6);transition:opacity .25s var(--ease), filter .25s var(--ease), transform .25s var(--ease)}
+.tb .tb-lb{font-size:12px;font-weight:800;letter-spacing:-.02em}
+.tb[aria-selected="true"]{background:#FFF0F5;color:var(--rose-deep);box-shadow:inset 0 0 0 1px var(--rose-line)}
+.tb[aria-selected="true"] .tb-em{opacity:1;filter:none;transform:translateY(-1px)}
+.tb:active{transform:scale(.95)}
+
+/* ============================================================
+   반응형
+   ============================================================ */
+@media (max-width:359px){
+  .app{padding:0 14px calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom))}
+  .badge{width:44px;height:44px;flex:0 0 44px;border-radius:15px}
+  .hd-kicker{font-size:8.5px;letter-spacing:.1em;white-space:nowrap}
+  .hd-title{font-size:19px}
+  .hd-sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill-live{font-size:9.5px;padding:7px 9px;gap:5px}
+  .say{padding:7px 9px 7px 7px;gap:5px}
+  .say .av{flex:0 0 20px;width:20px;height:20px;border-radius:7px}
+  .say .tx{font-size:12px}
+  .say .nm{font-size:9.5px;margin-right:2px}
+  .sb b{font-size:19px}
+  .sb span{font-size:10.5px}
+  .pc{padding:11px 11px 10px;border-radius:18px}
+  .pc-hd .em{display:none}
+  .pc-hd .pc-name{font-size:12px}
+  .pc-hd .st{font-size:9.5px;padding:2px 5px}
+  .pc-l{font-size:10.6px;line-height:1.42}
+  .pc-bd{gap:4px}
+  .pc-go{height:30px;font-size:10.5px}
+  .vhead h2{font-size:20px}
+}
+@media (max-width:399px){
+  .hd-title{font-size:19.5px}
+  .pill-live{font-size:10px;padding:7px 9px}
+}
+@media (min-width:360px) and (max-width:399px){
+  .pc-hd .em{width:20px;height:20px;font-size:11px;border-radius:7px}
+  .pc-hd .pc-name{font-size:13px}
+  .pc-hd .st{font-size:10px;padding:2px 5px}
+}
+@media (min-width:400px){
+  .hd-title{font-size:23px}
+  .pc-hd .pc-name{font-size:15px}
+  .pc{padding:12px 11px 11px}
+  .pc-bd{gap:6px}
+  .pc-l{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ============================================================
+   🔒 잠금 화면 (v19)
+   ============================================================ */
+body.is-locked .app,
+body.is-locked .tabbar,
+body.is-locked .sheet,
+body.is-locked .scrim{display:none!important}
+
+#lockScreen{
+  position:fixed;inset:0;z-index:90;display:none;overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 26px);
+  background:
+    radial-gradient(70% 38% at 104% -6%, rgba(244,164,190,.36) 0%, rgba(244,164,190,0) 66%),
+    radial-gradient(62% 34% at -8% 8%, rgba(168,226,206,.32) 0%, rgba(168,226,206,0) 64%),
+    linear-gradient(180deg,#FFFDFD 0%,#FFFBFC 46%,#FFFCFC 100%);
+  opacity:0;transition:opacity .3s var(--ease);
+}
+body.is-locked #lockScreen{display:flex}
+#lockScreen.is-ready{opacity:1}
+
+.lk{
+  margin:auto;width:100%;max-width:344px;text-align:center;
+  background:rgba(255,255,255,.84);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  border:1px solid #fff;border-radius:30px;
+  box-shadow:0 1px 2px rgba(120,80,100,.05), 0 30px 64px -36px rgba(160,110,135,.62);
+  padding:28px 22px 18px;
+  animation:lkIn .5s var(--ease) both;
+}
+@keyframes lkIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.lk.shake{animation:lkShake .42s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes lkShake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}
+  40%,60%{transform:translateX(7px)}
+}
+.lk-badge{
+  position:relative;width:84px;height:84px;margin:2px auto 14px;border-radius:26px;
+  background:#fff;box-shadow:0 12px 26px -16px rgba(196,78,114,.6), 0 0 0 1px var(--rose-line);
+  overflow:hidden;
+}
+.lk-badge img{display:block;width:100%;height:100%;object-fit:cover}
+.lk-pin{
+  position:absolute;right:-1px;bottom:-1px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:14px;line-height:1;
+  background:var(--mint-soft);border:2px solid #fff;
+  box-shadow:0 6px 14px -8px rgba(42,155,126,.7);
+}
+.lk-title{
+  margin:0;font-family:"Jua","Pretendard Variable",system-ui,sans-serif;
+  font-size:23px;font-weight:400;letter-spacing:-.02em;color:var(--ink);
+}
+.lk-sub{margin:7px 0 20px;font-size:13.5px;font-weight:600;color:var(--mute);letter-spacing:-.01em}
+.lk-field{position:relative;display:block}
+#lkPass{
+  width:100%;height:52px;border-radius:16px;border:1.5px solid var(--rose-line);
+  background:#FFFDFE;color:var(--ink);
+  font:inherit;font-size:17px;font-weight:700;letter-spacing:.16em;text-align:center;
+  padding:0 46px;outline:none;
+  transition:border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+}
+#lkPass::placeholder{letter-spacing:0;font-weight:600;color:var(--faint)}
+#lkPass:focus{border-color:#F0AFC4;background:#fff;box-shadow:0 0 0 4px rgba(228,104,143,.10)}
+.lk-eye{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border:0;border-radius:12px;background:transparent;
+  font-size:15px;line-height:1;cursor:pointer;opacity:.55;
+}
+.lk-eye:active{background:#FDF3F6}
+.lk-remember{
+  display:inline-flex;align-items:center;gap:7px;margin:14px 0 16px;
+  font-size:12.5px;font-weight:700;color:var(--body);letter-spacing:-.01em;cursor:pointer;
+}
+.lk-remember input{
+  appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;
+  border:1.5px solid var(--rose-line);border-radius:6px;background:#fff;position:relative;
+  transition:background .18s var(--ease), border-color .18s var(--ease);
+}
+.lk-remember input:checked{background:var(--mint);border-color:var(--mint)}
+.lk-remember input:checked::after{
+  content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);
+}
+.lk-go{
+  width:100%;height:52px;border:0;border-radius:16px;cursor:pointer;
+  font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(180deg,#F0879F 0%,#E4688F 100%);
+  box-shadow:0 14px 26px -16px rgba(196,78,114,.85), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s var(--ease), opacity .18s var(--ease);
+}
+.lk-go:active{transform:scale(.98)}
+.lk-go[disabled]{opacity:.62;cursor:default}
+.lk-msg{min-height:18px;margin:12px 0 0;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--rose-deep)}
+.lk-msg.ok{color:var(--mint-deep)}
+.lk-msg.bad{color:#C14E72}
+.lk-foot{margin:8px 0 0;font-size:11px;font-weight:600;color:var(--faint);letter-spacing:-.01em;line-height:1.55}
+.lockbtn{
+  display:inline-flex;align-items:center;gap:4px;margin:0 0 0 5px;
+  border:1px solid var(--line);background:#fff;color:var(--mute);
+  font:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1.2;
+  padding:2px 8px 3px;border-radius:99px;cursor:pointer;box-shadow:var(--sh-soft);
+  vertical-align:1px;
+}
+.lockbtn:active{transform:scale(.96)}
+</style>
+</head>
+<body class="is-locked">
+
+<!-- ================= 🔒 잠금 화면 ================= -->
+<div id="lockScreen" aria-live="polite">
+  <form class="lk" id="lkForm" autocomplete="on" novalidate>
+    <div class="lk-badge" aria-hidden="true">
+      <img src="assets/apple-touch-icon-180.png?v=19" alt="" width="84" height="84">
+      <span class="lk-pin">🔒</span>
+    </div>
+    <h2 class="lk-title">🔒 해리 오피스</h2>
+    <p class="lk-sub">비밀번호를 넣으면 열려요</p>
+    <label class="lk-field">
+      <input id="lkPass" type="password" inputmode="text" autocomplete="current-password"
+             autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64"
+             placeholder="비밀번호" aria-label="비밀번호">
+      <button type="button" class="lk-eye" id="lkEye" aria-label="비밀번호 보기">👁</button>
+    </label>
+    <label class="lk-remember"><input type="checkbox" id="lkRemember" checked><span>이 기기에서 기억하기</span></label>
+    <button type="submit" class="lk-go" id="lkGo">열기</button>
+    <p class="lk-msg" id="lkMsg" role="status"></p>
+    <p class="lk-foot">일정·할 일은 암호문으로만 저장돼 있어요.<br>비밀번호는 서버에 남지 않아요.</p>
+  </form>
+</div>
+
+<div class="app">
+
+  <!-- ================= 헤더 ================= -->
+  <header class="hd">
+    <div class="hd-row">
+      <div class="badge" aria-hidden="true"><img src="assets/apple-touch-icon-180.png?v=19" alt="" width="48" height="48"></div>
+      <div class="hd-txt">
+        <span class="hd-kicker">DALDAL OFFICE · PICKLE</span>
+        <h1 class="hd-title"><span class="pink">달달가루</span>의 <span class="hl">비서실</span>이에요</h1>
+        <p class="hd-sub" id="hdSub"></p>
+      </div>
+      <div class="pill-live"><i></i><span id="liveLabel"></span></div>
+    </div>
+  </header>
+
+  <!-- ================= 홈 ================= -->
+  <section class="view is-on" id="view-home">
+    <section class="card hero">
+      <div class="hero-wrap" id="heroWrap">
+        <img src="./assets/office-hero-cute.jpg?v=17" alt="해리 오피스 — 연분홍 ㅊ 모양 3D 클레이 캐릭터가 에메랄드 민트 소품이 놓인 하얀 책상에서 모니터를 보고 타자 치는 모습" width="1440" height="810" loading="eager">
+        <!-- 말풍선은 JS로 삽입 -->
+      </div>
+    </section>
+
+    <div class="statbar" id="statbar"></div>
+    <div class="grid2" id="partGrid"></div>
+
+    <p class="homefoot" id="homeFoot"></p>
+  </section>
+
+  <!-- ================= 일정 ================= -->
+  <section class="view" id="view-schedule">
+    <div class="vhead">
+      <span class="eyebrow">SCHEDULE</span>
+      <h2 id="schTitle">이번 주 일정</h2>
+      <p id="schSub"></p>
+    </div>
+    <div id="scheduleBody"></div>
+  </section>
+
+  <!-- ================= 할 일 ================= -->
+  <section class="view" id="view-todo">
+    <div class="vhead">
+      <span class="eyebrow">TO DO</span>
+      <h2>확인·결정할 것</h2>
+      <p>눌러서 하나씩 지워 보세요. 판단은 해리가 하면 돼요.</p>
+    </div>
+    <div class="prog">
+      <b id="progTxt">0 / 0</b>
+      <div class="track"><i class="fill mint" id="progBar"></i></div>
+      <span>확인 완료</span>
+    </div>
+    <div class="todo" id="todoBody"></div>
+    <p class="todo-note" id="todoNote"></p>
+  </section>
+
+</div>
+
+<!-- ================= 하단 탭바 ================= -->
+<nav class="tabbar" id="tabbar" role="tablist" aria-label="화면 이동">
+  <button class="tb" type="button" role="tab" data-view="home" aria-selected="true">
+    <span class="tb-em">🏠</span><span class="tb-lb">홈</span>
+  </button>
+  <button class="tb" type="button" role="tab" data-view="schedule" aria-selected="false">
+    <span class="tb-em">📅</span><span class="tb-lb">일정</span>
+  </button>
+  <button class="tb" type="button" role="tab" data-view="todo" aria-selected="false">
+    <span class="tb-em">✅</span><span class="tb-lb">할 일</span>
+  </button>
+</nav>
+
+<!-- ================= 상세 시트 ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-grab" id="sheetGrab"></div>
+  <div class="sheet-hd" id="sheetHd">
+    <span class="sh-em" id="sheetEm">🎓</span>
+    <div class="sh-tx">
+      <h2 id="sheetTitle">파트</h2>
+      <p id="sheetSub"></p>
+    </div>
+    <button class="sheet-x" type="button" id="sheetX" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-bd" id="sheetBody"></div>
+</aside>
+
+<script>
+/* ============================================================
+   🔐 암호문 저장소 (v19)
+   ------------------------------------------------------------
+   이 아래 ENCRYPTED_PAYLOAD는 `work/haeri-office-builder/build_office.py`가
+   자동으로 채웁니다. 손으로 고치지 마세요.
+   평문 데이터는 공개 저장소 밖 `work/haeri-office-builder/data/office_data.json`
+   에만 있고, 이 파일에는 AES-256-GCM 암호문·salt·iv만 들어갑니다.
+   ============================================================ */
+/* ENCRYPTED_PAYLOAD:BEGIN */
+const ENCRYPTED_PAYLOAD = {
+  v: 1,
+  kdf: { name: "PBKDF2", hash: "SHA-256", iterations: 200000, salt: "KBjxOYGQ4LzIFmqDUDEdcg==" },
+  cipher: { name: "AES-GCM", iv: "TE6UBOGuC7/cGE6Z", tagBits: 128 },
+  built: "2026-12-01 13:33",
+  ct:
+      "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"
+};
+/* ENCRYPTED_PAYLOAD:END */
+
+/* 복호화가 끝나면 채워진다 (이 시점에는 null) */
+let OFFICE_DATA = null;
+let TODAY = null;
+
+/* ============================================================
+   렌더링
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+function parseSnap(s) {
+  const t = String(s || "").trim();
+  const iso = /^\d{2}\.\d{2}$/.test(t) ? new Date().getFullYear() + "-" + t.replace(".", "-") : t;
+  const d = new Date(iso + "T00:00:00");
+  return isNaN(d.getTime()) ? new Date(new Date().toDateString()) : d;
+}
+const dday = iso => Math.round((new Date(iso + "T00:00:00") - TODAY) / 864e5);
+const num = n => Number(n).toLocaleString("ko-KR");
+
+/* ---------- 오피스 배너 ---------- */
+function renderHero() {
+  const hw = $("#heroWrap");
+  const s = OFFICE_DATA.say;
+  const say = el("div", "say",
+    '<img class="av" src="assets/apple-touch-icon-180.png?v=19" alt="" aria-hidden="true">' +
+    '<span class="tx"><span class="nm">' + s.name + '</span>' + s.text + '</span>');
+  hw.appendChild(say);
+}
+
+/* ---------- 4칸 요약 ---------- */
+function renderStats() {
+  const host = $("#statbar");
+  host.innerHTML = "";
+  OFFICE_DATA.stats.forEach(s => {
+    const node = el("div", "sb " + (s.tone || ""));
+    node.innerHTML = '<b data-count="' + (s.value == null ? 0 : s.value) + '">0' +
+      (s.unit ? "<small>" + s.unit + "</small>" : "") + '</b><span>' + s.label + '</span>';
+    if (s.unit && String(s.unit).length > 2) node.querySelector("b").classList.add("num-lg");
+    if (s.auto === "todo") node.id = "sbTodo";
+    host.appendChild(node);
+  });
+  updateTodoStat();
+}
+
+function updateTodoStat() {
+  const node = $("#sbTodo b");
+  if (!node) return;
+  const left = OFFICE_DATA.todo.filter(t => !isDone(t.id)).length;
+  node.dataset.count = left;
+  node.innerHTML = left + '<small>건</small>';
+}
+
+/* ---------- 2×2 카드 ---------- */
+function renderParts() {
+  const host = $("#partGrid");
+  host.innerHTML = "";
+  OFFICE_DATA.parts.forEach(p => {
+    const card = el("div", "pc");
+    card.setAttribute("role", "button");
+    card.tabIndex = 0;
+    card.dataset.part = p.id;
+    card.style.setProperty("--tint", p.tint || "rgba(148,163,184,.06)");
+    card.setAttribute("aria-label", p.name + " 상세 보기");
+    card.innerHTML =
+      '<span class="pc-hd"><span class="em" aria-hidden="true">' + p.emoji + '</span>' +
+      '<span class="pc-name">' + p.name + '</span><span class="st ' + (p.tone || "slate") + '">' + p.badge + '</span></span>' +
+      '<span class="pc-bd">' + p.lines.map(l =>
+        '<span class="pc-l ' + (l.tone || "") + '"><i></i><span>' + l.t + '</span></span>').join("") +
+      '</span>' +
+      '<span class="pc-go">상세 보기 <em>→</em></span>';
+    card.addEventListener("click", () => openPart(p.id));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPart(p.id); }
+    });
+    host.appendChild(card);
+  });
+}
+
+/* ---------- 일정 ---------- */
+function renderSchedule() {
+  const host = $("#scheduleBody");
+  host.innerHTML = "";
+  OFFICE_DATA.schedule.forEach(g => {
+    const head = el("div", "grp",
+      '<span class="eyebrow bare">' + g.group + '</span>' + (g.hint ? '<span class="hint">' + g.hint + '</span>' : ""));
+    host.appendChild(head);
+    const card = el("section", "card");
+    const tl = el("div", "tl");
+    g.items.forEach(it => {
+      const row = el("div", "tl-row " + (it.tone || "") + (it.today ? " is-today" : ""));
+      row.innerHTML =
+        '<div class="tl-date"><b>' + it.date + '</b><span>' + (it.dow || "") + '</span></div>' +
+        '<div class="tl-bd"><h4>' + it.title +
+        (it.time && it.time !== "—" ? ' <span class="tm">· ' + it.time + '</span>' : "") + '</h4>' +
+        (it.meta ? '<p>' + it.meta + '</p>' : "") +
+        (it.tag ? '<span class="tag ' + (it.tone || "") + '">' + it.tag + '</span>' : "") +
+        '</div>';
+      tl.appendChild(row);
+    });
+    card.appendChild(tl);
+    host.appendChild(card);
+  });
+}
+
+/* ---------- 할 일 ---------- */
+const TODO_KEY = "haeri-office-todo-v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(TODO_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+function saveDone(o) {
+  try { localStorage.setItem(TODO_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function isDone(id) { return !!loadDone()[id]; }
+
+function renderTodo() {
+  const host = $("#todoBody");
+  host.innerHTML = "";
+  const done = loadDone();
+  OFFICE_DATA.todo.forEach(t => {
+    const b = el("button", "td" + (done[t.id] ? " on" : ""));
+    b.type = "button";
+    b.dataset.id = t.id;
+    b.setAttribute("aria-pressed", done[t.id] ? "true" : "false");
+    b.innerHTML =
+      '<span class="box" aria-hidden="true">✓</span>' +
+      '<span class="bd"><span class="tt">' + t.title + '</span><span class="mt">' + t.meta + '</span></span>' +
+      '<span class="tag ' + (t.tone || "") + '">' + t.tag + '</span>';
+    b.addEventListener("click", () => {
+      const map = loadDone();
+      if (map[t.id]) delete map[t.id]; else map[t.id] = 1;
+      saveDone(map);
+      const on = !!map[t.id];
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      updateProgress();
+      updateTodoStat();
+    });
+    host.appendChild(b);
+  });
+  updateProgress();
+  updateTodoStat();
+}
+
+function updateProgress() {
+  const done = loadDone();
+  const total = OFFICE_DATA.todo.length;
+  const n = OFFICE_DATA.todo.filter(t => done[t.id]).length;
+  $("#progTxt").textContent = n + " / " + total;
+  $("#progBar").style.width = Math.round((n / total) * 100) + "%";
+}
+
+/* ---------- 상세 블록 ---------- */
+function cardHead(title, hint) {
+  const h = el("div", "card-hd");
+  h.appendChild(el("span", "eyebrow", title));
+  if (hint) h.appendChild(el("span", "hint", hint));
+  return h;
+}
+
+function blockNode(b, idx) {
+  const wrap = el("section", "card rise");
+  wrap.style.animationDelay = Math.min(idx * 45, 260) + "ms";
+
+  if (b.type === "stats") {
+    const g = el("div", "stats" + (b.items.length === 3 ? " cols-3" : ""));
+    b.items.forEach(it => {
+      const d = el("div", "stat " + (it.tone || ""));
+      d.innerHTML = '<div class="v" data-count="' + it.value + '">0</div>' +
+                    '<div class="k">' + it.label + '</div>';
+      if (String(it.value).length >= 4) d.querySelector('.v').classList.add('num-lg');
+      if (it.unit) d.querySelector(".v").insertAdjacentHTML("beforeend", "<small>" + it.unit + "</small>");
+      g.appendChild(d);
+    });
+    wrap.appendChild(g);
+    return wrap;
+  }
+
+  if (b.type === "list") {
+    if (b.title) wrap.appendChild(cardHead(b.title, b.hint));
+    const l = el("div", "list");
+    (b.items || []).forEach(it => {
+      const row = el("div", "item " + (it.tone || ""));
+      const tags = (it.tags || []).map(t => '<span class="tag ' + (it.tone || "") + '">' + t + '</span>').join("");
+      row.innerHTML =
+        '<div class="ic">' + it.emoji + '</div>' +
+        '<div class="bd"><div class="tt"><h3>' + it.title + '</h3>' +
+        (it.tag ? '<span class="tag ' + (it.tone || "") + '">' + it.tag + '</span>' : '') +
+        (it.tags ? '<span class="tags">' + tags + '</span>' : '') +
+        '</div>' +
+        (it.meta ? '<p class="meta">' + it.meta + '</p>' : '') +
+        (it.sub ? '<p class="sub">' + it.sub + '</p>' : '') +
+        '</div>';
+      l.appendChild(row);
+    });
+    wrap.appendChild(l);
+    return wrap;
+  }
+
+  if (b.type === "timeline") {
+    if (b.title) wrap.appendChild(cardHead(b.title, b.hint));
+    const t = el("div", "tl");
+    (b.items || []).forEach(it => {
+      const row = el("div", "tl-row " + (it.tone || ""));
+      row.innerHTML =
+        '<div class="tl-date"><b>' + it.date + '</b><span>' + (it.dow || "") + '</span></div>' +
+        '<div class="tl-bd"><h4>' + it.title +
+        (it.time && it.time !== "—" ? ' <span class="tm">· ' + it.time + '</span>' : "") + '</h4>' +
+        (it.meta ? '<p>' + it.meta + '</p>' : "") +
+        (it.tag ? '<span class="tag ' + (it.tone || "") + '">' + it.tag + '</span>' : "") +
+        '</div>';
+      t.appendChild(row);
+    });
+    wrap.appendChild(t);
+    return wrap;
+  }
+
+  if (b.type === "callout") {
+    const c = el("div", "callout " + (b.tone || ""));
+    c.innerHTML =
+      '<div class="co-hd"><span class="co-em">' + b.emoji + '</span><h3>' + b.title + '</h3>' +
+      (b.dday ? '<span class="dday" data-dday="' + b.dday + '"></span>' : '') + '</div>' +
+      (b.body ? '<p>' + b.body + '</p>' : '') +
+      (b.chips ? '<div class="chips">' + b.chips.map(t => '<span class="chip">' + t + '</span>').join("") + '</div>' : '');
+    wrap.appendChild(c);
+    wrap.style.background = "transparent"; wrap.style.border = "0";
+    wrap.style.boxShadow = "none"; wrap.style.padding = "0";
+    return wrap;
+  }
+
+  if (b.type === "bars") {
+    if (b.title) wrap.appendChild(cardHead(b.title, b.hint));
+    const bs = el("div", "bars");
+    (b.items || []).forEach(it => {
+      const row = el("div", "");
+      row.innerHTML =
+        '<div class="bar-hd"><b>' + it.label + '</b><span>' + it.value + '</span></div>' +
+        '<div class="track"><i class="fill ' + (it.tone || "") + '" data-pct="' + it.pct + '"></i></div>' +
+        (it.cap ? '<div class="bar-cap">' + it.cap + '</div>' : '');
+      bs.appendChild(row);
+    });
+    wrap.appendChild(bs);
+    return wrap;
+  }
+
+  if (b.type === "split") {
+    if (b.title) wrap.appendChild(cardHead(b.title, b.hint));
+    const p = el("div", "split");
+    (b.parts || []).forEach(x => { const i = el("i"); i.style.width = x.pct + "%"; i.style.background = x.color; p.appendChild(i); });
+    wrap.appendChild(p);
+    const lg = el("div", "legend");
+    (b.parts || []).forEach(x => {
+      const s = el("span"); s.innerHTML = '<i style="background:' + x.color + '"></i>' + x.label + " " + x.pct + "%";
+      lg.appendChild(s);
+    });
+    wrap.appendChild(lg);
+    if (b.note) wrap.appendChild(el("div", "note", b.note));
+    return wrap;
+  }
+
+  if (b.type === "summary") {
+    const s = el("div", "summary");
+    s.appendChild(el("div", "eyebrow", b.title || "요약"));
+    s.appendChild(el("h3", null, "한눈에 보는 지표"));
+    const g = el("div", "grid");
+    b.items.forEach(it => {
+      const c = el("div", "cell");
+      c.innerHTML = '<b data-count="' + it.value + '">0</b><span>' + it.label + '</span>';
+      g.appendChild(c);
+    });
+    s.appendChild(g);
+    if (b.foot) s.appendChild(el("div", "foot", '<i></i>' + b.foot));
+    wrap.appendChild(s);
+    wrap.style.background = "transparent"; wrap.style.border = "0";
+    wrap.style.boxShadow = "none"; wrap.style.padding = "0";
+    return wrap;
+  }
+
+  if (b.type === "note") {
+    wrap.style.background = "transparent"; wrap.style.border = "0"; wrap.style.boxShadow = "none";
+    wrap.style.padding = "0"; wrap.style.margin = "10px 0 0";
+    wrap.appendChild(el("div", "note", b.text));
+    return wrap;
+  }
+  return wrap;
+}
+
+/* ---------- 숫자 카운트업 · 진행바 · D-day ---------- */
+function animateNumbers(root) {
+  const host = root || document;
+  $$("[data-count]", host).forEach(n => {
+    const target = Number(n.dataset.count);
+    const unit = n.querySelector("small") ? n.querySelector("small").outerHTML : "";
+    const dur = 700, t0 = performance.now();
+    (function step(t) {
+      const p = Math.max(0, Math.min(1, (t - t0) / dur));
+      const e = 1 - Math.pow(1 - p, 3);
+      n.innerHTML = num(Math.round(target * e)) + unit;
+      if (p < 1) requestAnimationFrame(step); else n.innerHTML = num(target) + unit;
+    })(t0);
+  });
+  $$("[data-dday]", host).forEach(n => {
+    const d = dday(n.dataset.dday);
+    n.textContent = d > 0 ? "D-" + d : (d === 0 ? "D-DAY" : "D+" + (-d));
+  });
+}
+function animateBars(root) {
+  const host = root || document;
+  $$(".fill[data-pct]", host).forEach(n => {
+    n.style.width = "0%";
+    requestAnimationFrame(() => { setTimeout(() => { n.style.width = n.dataset.pct + "%"; }, 80); });
+  });
+}
+
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+
+/* ---------- 하단 탭 ---------- */
+let currentView = "home";
+function setView(v, push) {
+  if (!["home", "schedule", "todo"].includes(v)) v = "home";
+  currentView = v;
+  $$(".view").forEach(n => n.classList.toggle("is-on", n.id === "view-" + v));
+  $$(".tb").forEach(n => n.setAttribute("aria-selected", String(n.dataset.view === v)));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (v === "home") { setTimeout(() => animateNumbers($("#view-home")), 40); }
+  else { setTimeout(() => animateNumbers($("#view-" + v)), 40); }
+  if (push !== false) {
+    try { history.replaceState(null, "", "#" + v); } catch (e) {}
+  }
+}
+
+/* ---------- 상세 시트 ---------- */
+let sheetOpenId = null;
+function openPart(id) {
+  const room = OFFICE_DATA.rooms.find(r => r.id === id);
+  if (!room) return;
+  sheetOpenId = id;
+
+  $("#sheetEm").textContent = room.emoji || "📄";
+  $("#sheetTitle").textContent = room.name;
+  $("#sheetSub").textContent = room.summary || "";
+  const body = $("#sheetBody");
+  body.innerHTML = "";
+  (room.blocks || []).forEach((b, i) => body.appendChild(blockNode(b, i)));
+  body.scrollTop = 0;
+
+  $("#scrim").classList.add("on");
+  const sh = $("#sheet");
+  sh.classList.add("on");
+  sh.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+
+  setTimeout(() => { animateNumbers(body); animateBars(body); }, 120);
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function closeSheet() {
+  if (sheetOpenId == null) return;
+  sheetOpenId = null;
+  $("#sheet").classList.remove("on");
+  $("#sheet").setAttribute("aria-hidden", "true");
+  $("#scrim").classList.remove("on");
+  document.body.classList.remove("lock");
+  $("#sheet").style.transform = "";
+  setTimeout(() => { if (sheetOpenId == null) $("#sheetBody").innerHTML = ""; }, 420);
+  try { history.replaceState(null, "", "#" + currentView); } catch (e) {}
+}
+$("#scrim").addEventListener("click", closeSheet);
+$("#sheetX").addEventListener("click", closeSheet);
+$("#tabbar").addEventListener("click", (e) => {
+  const b = e.target.closest(".tb");
+  if (!b) return;
+  closeSheet();
+  setView(b.dataset.view);
+});
+
+/* 시트 아래로 밀어 닫기 */
+(function () {
+  const sh = $("#sheet"), hd = $("#sheetHd"), grab = $("#sheetGrab");
+  let startY = null, dy = 0;
+  const start = (e) => { startY = e.touches[0].clientY; dy = 0; sh.style.transition = "none"; };
+  const move = (e) => {
+    if (startY == null) return;
+    dy = Math.max(0, e.touches[0].clientY - startY);
+    sh.style.transform = "translateY(" + dy + "px)";
+  };
+  const end = () => {
+    if (startY == null) return;
+    startY = null; sh.style.transition = "";
+    if (dy > 80) { closeSheet(); } else { sh.style.transform = ""; }
+  };
+  [hd, grab].forEach(n => {
+    n.addEventListener("touchstart", start, { passive: true });
+    n.addEventListener("touchmove", move, { passive: true });
+    n.addEventListener("touchend", end);
+    n.addEventListener("touchcancel", end);
+  });
+})();
+
+/* ============================================================
+   🔐 잠금 · 복호화 (Web Crypto API)
+   PBKDF2-HMAC-SHA256(200,000) → AES-256-GCM
+   ============================================================ */
+const LK_STORE = "haeri-office.key.v1";
+const LK_NOTE = "haeri-office.locked-note";
+const utf8enc = new TextEncoder();
+const utf8dec = new TextDecoder();
+
+const b64ToBytes = (s) => {
+  const bin = atob(s);
+  const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+};
+const bytesToB64 = (b) => {
+  let s = "";
+  const u = new Uint8Array(b);
+  for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+  return btoa(s);
+};
+
+const payloadFp = () => ENCRYPTED_PAYLOAD.kdf.iterations + "|" + ENCRYPTED_PAYLOAD.kdf.salt;
+
+async function deriveKey(pass, salt, iterations) {
+  const base = await crypto.subtle.importKey("raw", utf8enc.encode(pass), { name: "PBKDF2" }, false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
+  );
+}
+
+async function decryptPayload(key) {
+  const iv = b64ToBytes(ENCRYPTED_PAYLOAD.cipher.iv);
+  const ct = b64ToBytes(ENCRYPTED_PAYLOAD.ct);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv, tagLength: 128 }, key, ct);
+  return JSON.parse(utf8dec.decode(plain));
+}
+
+async function unlockWithPassword(pass) {
+  const key = await deriveKey(pass, b64ToBytes(ENCRYPTED_PAYLOAD.kdf.salt), ENCRYPTED_PAYLOAD.kdf.iterations);
+  return { data: await decryptPayload(key), key: key };
+}
+
+/* "이 기기에서 기억하기" — 비밀번호가 아니라 파생 키만 보관한다 */
+async function rememberKey(key) {
+  try {
+    const raw = await crypto.subtle.exportKey("raw", key);
+    localStorage.setItem(LK_STORE, JSON.stringify({ k: bytesToB64(raw), fp: payloadFp() }));
+  } catch (e) {}
+}
+function forgetKey() {
+  try { localStorage.removeItem(LK_STORE); } catch (e) {}
+}
+async function unlockRemembered() {
+  try {
+    const raw = localStorage.getItem(LK_STORE);
+    if (!raw) return null;
+    const rec = JSON.parse(raw);
+    if (!rec || !rec.k || rec.fp !== payloadFp()) { forgetKey(); return null; }
+    const key = await crypto.subtle.importKey("raw", b64ToBytes(rec.k), { name: "AES-GCM" }, true, ["decrypt"]);
+    return { data: await decryptPayload(key), key: key };
+  } catch (e) {
+    forgetKey();
+    return null;
+  }
+}
+
+/* ============================================================
+   시작
+   ============================================================ */
+function bootOffice(data) {
+  OFFICE_DATA = data;
+  TODAY = parseSnap(data.meta.snapshot);
+
+  $("#hdSub").textContent = data.meta.subtitle;
+  $("#liveLabel").textContent = data.meta.liveLabel;
+  $("#schSub").textContent = data.meta.schSub || "";
+  $("#homeFoot").innerHTML = "DALDAL OFFICE · " + data.meta.updated +
+    " 갱신<button class=\"lockbtn\" id=\"lockBtn\" type=\"button\" aria-label=\"잠그기\">🔒 잠금</button>" +
+    "<br>iPhone은 <b>공유 → 홈 화면에 추가</b>하면 앱처럼 열려요.";
+  $("#todoNote").innerHTML = "<b>" + data.meta.updated + " 기준</b> · 매일 09:00 브리핑에 맞춰 자동 갱신돼요. 체크한 건 이 기기에만 저장돼요.";
+
+  renderHero();
+  renderStats();
+  renderParts();
+  renderSchedule();
+  renderTodo();
+
+  animateNumbers(document);
+  setTimeout(() => animateBars(document), 200);
+
+  /* 해시로 바로 열기 (#exam / #schedule 등) */
+  const h = (location.hash || "").slice(1);
+  if (["home", "schedule", "todo"].includes(h)) { setView(h, false); return; }
+  if (data.rooms.some(r => r.id === h)) { setView("home", false); setTimeout(() => openPart(h), 120); }
+}
+
+function showOffice(data) {
+  document.body.classList.remove("is-locked");
+  document.body.classList.add("is-open");
+  const lk = $("#lockScreen");
+  if (lk) { lk.classList.remove("is-ready"); lk.setAttribute("aria-hidden", "true"); }
+  bootOffice(data);
+}
+
+/* 수동 잠금 — 기억해 둔 키까지 지우고 잠금 화면으로 되돌린다
+   (푸터 문장 안에 끼워 넣는 버튼이라 위임으로 받는다) */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest || !e.target.closest("#lockBtn")) return;
+  forgetKey();
+  try { sessionStorage.setItem(LK_NOTE, "잠갔어요. 다시 열려면 비밀번호를 넣어 주세요."); } catch (e) {}
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  location.reload();
+});
+
+(async function startOffice() {
+  const lk = $("#lockScreen"), card = $("#lkForm"), msg = $("#lkMsg");
+  const input = $("#lkPass"), form = $("#lkForm"), btn = $("#lkGo"), eye = $("#lkEye"), rem = $("#lkRemember");
+
+  const setMsg = (t, tone) => { msg.textContent = t || ""; msg.className = "lk-msg" + (tone ? " " + tone : ""); };
+  const shake = () => { card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); };
+
+  let note = "";
+  try { note = sessionStorage.getItem(LK_NOTE) || ""; sessionStorage.removeItem(LK_NOTE); } catch (e) {}
+  if (note) setMsg(note, "ok");
+
+  if (!(window.crypto && window.crypto.subtle)) {
+    lk.classList.add("is-ready");
+    setMsg("이 브라우저에서는 잠금을 풀 수 없어요. https 주소로 열어 주세요.", "bad");
+    return;
+  }
+  if (!ENCRYPTED_PAYLOAD || !ENCRYPTED_PAYLOAD.ct) {
+    lk.classList.add("is-ready");
+    setMsg("아직 데이터가 만들어지지 않았어요.", "bad");
+    return;
+  }
+
+  /* 1) 이 기기에서 기억한 키로 바로 열기 */
+  const remembered = await unlockRemembered();
+  if (remembered) { showOffice(remembered.data); return; }
+
+  /* 2) 잠금 화면 */
+  lk.classList.add("is-ready");
+  setTimeout(() => { try { input.focus(); } catch (e) {} }, 300);
+
+  eye.addEventListener("click", () => {
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    eye.textContent = show ? "🙈" : "👁";
+    eye.setAttribute("aria-label", show ? "비밀번호 가리기" : "비밀번호 보기");
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pass = input.value;
+    if (!pass) { shake(); setMsg("비밀번호를 넣어 주세요.", "bad"); input.focus(); return; }
+    btn.disabled = true;
+    btn.textContent = "여는 중…";
+    setMsg("");
+    try {
+      const res = await unlockWithPassword(pass);
+      if (rem.checked) { await rememberKey(res.key); } else { forgetKey(); }
+      input.value = "";
+      showOffice(res.data);
+    } catch (err) {
+      shake();
+      setMsg("비밀번호가 맞지 않아요.", "bad");
+      input.value = "";
+      btn.disabled = false;
+      btn.textContent = "열기";
+      input.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
